@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,41 +7,51 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="dashboard">
-        <div class="card header">
-            <h1 id="clock">00:00:00</h1>
-            <p id="date">Tuesday, January 27, 2026</p>
+    <div class="dashboard-container">
+        <div class="card header-card">
+            <h1 id="clock">:45:22</h1>
+            <p id="date">Selasa, 27 Januari 2026</p>
             <h2>Good Morning</h2>
         </div>
 
-        <div class="card timer">
-            <h3>Focus Timer</h3>
-            <div class="display">25:00</div>
-            <div class="controls">
-                <button onclick="startTimer()">Start</button>
-                <button onclick="stopTimer()">Stop</button>
-                <button onclick="resetTimer()">Reset</button>
+        <div class="main-content">
+            <div class="card timer-card">
+                <h3>Focus Timer</h3>
+                <div class="display" id="timerDisplay">25:00</div>
+                <div class="controls">
+                    <button class="btn-primary" onclick="startTimer()">Start</button>
+                    <button class="btn-secondary" onclick="stopTimer()">Stop</button>
+                    <button class="btn-secondary" onclick="resetTimer()">Reset</button>
+                </div>
             </div>
-        </div>
 
-        <div class="card tasks">
-            <h3>Tasks</h3>
-            <div class="input-group">
-                <input type="text" id="taskInput" placeholder="Add a new task...">
-                <button onclick="addTask()">Add</button>
-            </div>
-            <ul id="taskList">
+            <div class="card tasks-card">
+                <h3>Tasks</h3>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Tambah tugas baru...">
+                    <button class="btn-add" onclick="addTask()">Add</button>
+                </div>
+                <ul id="taskList">
+                    <li class="task-item">
+                        <div>
+                            <input type="checkbox"> <span>belanja</span>
+                        </div>
+                        <button class="btn-delete" onclick="this.parentElement.remove()">Delete</button>
+                    </li>
                 </ul>
+            </div>
         </div>
 
-        <div class="card links">
+        <div class="card links-card">
             <h3>Quick Links</h3>
-            <div class="input-group">
+            <div class="input-group links-inputs">
                 <input type="text" id="linkName" placeholder="Link name">
                 <input type="text" id="linkUrl" placeholder="URL">
-                <button onclick="addLink()">Add Link</button>
+                <button class="btn-add-link" onclick="addLink()">Add Link</button>
             </div>
-            <div id="linksContainer" class="links-grid"></div>
+            <div id="linksContainer" class="links-container">
+                <a href="https://google.com" target="_blank" class="link-btn">Google <span>x</span></a>
+            </div>
         </div>
     </div>
     <script src="script.js"></script>
